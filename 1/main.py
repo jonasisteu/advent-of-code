@@ -1,7 +1,5 @@
 from functools import reduce
 
-# part 1
-
 file = open("input.txt")
 content = file.read().strip().split("\n")
 

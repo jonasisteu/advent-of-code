@@ -3,6 +3,7 @@
 file = open("input.txt")
 content = file.read().strip().split(" ")
 
+
 def append_to(num: int, a: int):
     if num == 0:
         return a
@@ -23,7 +24,6 @@ def div(num: int, a: int):
 
 def all_a_to_b(num: int, a: int, b: int):
     new_num = ""
-
 
     for digit in str(num):
         if digit == str(a):
@@ -82,9 +82,11 @@ def actions_stmt(num: int, action: str):
         # print("backspace")
         return backspace(num)
 
+
 possibilities = []
 
-for num in app_nums: possibilities.append(num) 
+for num in app_nums:
+    possibilities.append(num)
 
 
 [result.append([num]) for num in possibilities]

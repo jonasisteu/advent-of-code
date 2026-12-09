@@ -1,6 +1,5 @@
 import sys
 
-
 file = open("input.txt")
 content = file.read().strip()
 
@@ -12,6 +11,7 @@ FARTHEST_POINTS = list("rvbgyo")
 
 program = content
 
+
 def sort_program(program: list):
     ordered = []
     for point in FARTHEST_POINTS:
@@ -20,6 +20,7 @@ def sort_program(program: list):
                 ordered.append(instruction)
 
     return ordered
+
 
 if sys.argv[1] == "--far":
     program = sort_program(program)
@@ -38,5 +39,5 @@ for instruction in program:
         current_point = WAYPOINT[distance % len(WAYPOINT)]
         if instruction == current_point:
             break
-    
+
 print(distance)

@@ -3,8 +3,7 @@ from functools import reduce
 file = open("input.txt")
 content = file.read().strip().split("\n")
 
-count = {
-}
+count = {}
 
 for number in content:
     if number not in count:
@@ -19,4 +18,6 @@ asc_occurences = desc_occurences[::-1]
 top3 = [int(val) for val in desc_occurences[:3]]
 bottom3 = [int(val) for val in asc_occurences[:3]]
 
-print(f"top 3 multiplié : {reduce(lambda val, current: current * val, top3)}\nbottom 3 multiplié : {reduce(lambda val, current: current * val, bottom3)}")
+print(
+    f"top 3 multiplié : {reduce(lambda val, current: current * val, top3)}\nbottom 3 multiplié : {reduce(lambda val, current: current * val, bottom3)}"
+)

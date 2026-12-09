@@ -19,10 +19,16 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-verion: 3.12
+          cache: pip
 
       - name: Install dependencies
-        run: apt install make && pip install black
+        run: |
+          pip install black
+          sudo apt-get update
+          sudo apt-get install -y make
       
       - name: Lint code
         run: make lint
 
+      # - name: Test all files
+      #   run: make test

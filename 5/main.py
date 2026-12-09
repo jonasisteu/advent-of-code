@@ -1,4 +1,4 @@
-file = open("test.txt")
+file = open("input.txt")
 content = file.read().strip().split(" ")
 
 def append_to(num: int, a: int):
@@ -21,6 +21,7 @@ def div(num: int, a: int):
 
 def all_a_to_b(num: int, a: int, b: int):
     new_num = ""
+
 
     for digit in str(num):
         if digit == str(a):
@@ -53,42 +54,46 @@ result = []
 for button in content:
     button = button[1:-1]
 
-    if len(button) == 1:
-        app_nums.append(int(button))
+    if len(button) == 1 or "->" in button:
+        app_nums.append(button)
     actions.append(button)
 
-# print(app_nums, actions)
 
-is_second_round = False
-
-def actions_stmt(action: str, num: int):
-    global is_second_round
+def actions_stmt(num: int, action: str):
 
     if "*" in action:
+        # print("mul")
         return mul(num, int(action[1]))
     elif "/" in action:
+        # print("div")
         return div(num, int(action[1]))
     elif "->" in action:
+        # print("a to b")
         return all_a_to_b(num, int(action[0]), int(action[-1]))
     elif action == "oct":
+        # print("oct")
         return to_oct(num)
     if len(action) == 1:
+        # print("append")
         return append_to(num, int(action))
     if action == "bksp":
+        # print("backspace")
         return backspace(num)
 
 possibilities = []
 
-for num in app_nums: possibilities.append([num]) 
+for num in app_nums: possibilities.append(num) 
 
-result = possibilities
+
+[result.append([num]) for num in possibilities]
+
 
 first = []
-for action in actions:
-    for p in possibilities:
+
+for p in possibilities:
+    for action in actions:
         first.append([p, action])
 
-first.sort()
 
 result += first
 
@@ -96,19 +101,63 @@ second = []
 
 for f in first:
     for a in actions:
-        f.append(a)
-        second.append(f)
+        tmp = f.copy()
+        tmp.append(a)
+        second.append(tmp)
+
+second.sort()
 
 result += second
 
+third = []
+
+for s in second:
+    for a in actions:
+        tmp = s.copy()
+        tmp.append(a)
+        third.append(tmp)
+
+third.sort()
+
+result += third
+
+fourth = []
+
+for t in third:
+    for a in actions:
+        tmp = t.copy()
+        tmp.append(a)
+        fourth.append(tmp)
+
+fourth.sort()
+
+result += fourth
+
+fifth = []
+
+for f in fourth:
+    for a in actions:
+        tmp = f.copy()
+        tmp.append(a)
+        fifth.append(tmp)
+
+fourth.sort()
+
+result += fifth
+
 bam = []
 
-print(result)
-
-
+i = 0
 for instructions in result:
-    if len(instructions) > 1:
-        for i in instructions:
-            bam.append(actions_stmt(i, i[0]))
+    res = 0
+    for ins in instructions:
+        res = actions_stmt(res, ins)
+        bam.append(res)
 
-print(bam[0:1])
+
+bam = list(set(bam))
+
+boom = list(map(lambda x: x if len(str(x)) < 5 else 0, bam))
+print(boom)
+
+print(sum(set(boom)))

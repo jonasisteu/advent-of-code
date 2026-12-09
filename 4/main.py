@@ -1,3 +1,5 @@
+# Doesn't work
+
 file = open("test.txt")
 content = file.read().strip().split("\n")
 
@@ -28,7 +30,7 @@ for line in content:
 # 2 lettres collées répéter le même pattern
 # 2 lettes espacées
 
-print(cost)
+# print(cost)
 
 
 

@@ -1,3 +1,5 @@
+# Couldn't make it work for step 2
+
 file = open("input.txt")
 content = file.read().strip().split(" ")
 
